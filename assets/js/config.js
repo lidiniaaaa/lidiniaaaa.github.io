@@ -127,13 +127,14 @@ window.TT.CONFIG = {
     { key: 'match',  name: '火柴' }
   ],
 
-  /* 音频：放入 assets/audio/ 后自动启用；缺文件时只提示、不影响流程 */
+  /* 声音：assets/js/audio.js 是声音引擎
+     · bach —— 巴赫《G 弦上的咏叹调》：点开唱片时淡入，之后无缝循环
+     · volume —— master 总音量 / bgm 音乐 / amb 氛围音 / sfx 动作音效
+     · 每一站的氛围音与所有动作音效都是 Web Audio 实时合成，不需要额外文件
+     声音默认静音，点右上角「声音」按钮后才开启。 */
   audio: {
-    train:    'assets/audio/train.mp3',
-    wind:     'assets/audio/wind.mp3',
-    match:    'assets/audio/match.mp3',
-    piano:    'assets/audio/piano.mp3',
-    birthday: 'assets/audio/birthday.mp3'
+    bach: 'assets/audio/bach.mp3',
+    volume: { master: 0.9, bgm: 0.26, amb: 0.16, sfx: 0.5 }
   },
 
   storageKey: 'tt-memory-train-v1'
