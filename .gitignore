@@ -1,0 +1,14 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 本地临时文件
+_site/
+*.log
+node_modules/
+
+# 说明：本项目没有构建产物，插画（assets/images/*.png|webp）与照片（assets/images/08-photo.jpg）
+# 都要一起提交，Pages 直接发布仓库里的静态文件。

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>时间列车・瑞法生日回忆录</title>
+<meta name="description" content="瑞法的生日回忆录《时间列车》——一场穿越记忆的旅程：信封、车票、花田、晚餐、远行、唱片、白云山、火柴与许愿。">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1020'/%3E%3Ccircle cx='32' cy='24' r='11' fill='none' stroke='%23e7c184' stroke-width='3'/%3E%3Cpath d='M32 8v6M32 34v5M16 24h5M43 24h5' stroke='%23e7c184' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='14' y='46' width='36' height='5' rx='2.5' fill='%23e7c184'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#deck">跳到主要内容</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="bloom" aria-hidden="true"></div>
+
+<div class="fx" id="fx" aria-hidden="true">
+  <div class="fx__layer" data-fx="petals"></div>
+  <div class="fx__layer" data-fx="streaks"></div>
+  <div class="fx__layer" data-fx="snow"></div>
+  <div class="fx__layer" data-fx="mist"></div>
+  <div class="fx__layer" data-fx="smoke"></div>
+  <div class="fx__layer" data-fx="black"></div>
+  <div class="fx__layer" data-fx="flash"></div>
+  <div class="fx__layer" data-fx="train"><span class="fx__train-rails"></span><span class="fx__train-light"></span></div>
+</div>
+
+<header class="hud" id="hud">
+  <div class="hud__brand">
+    <span class="hud__mark" aria-hidden="true">◈</span>
+    <span class="hud__title">时间列车</span>
+  </div>
+  <div class="hud__meta">
+    <span class="hud__station" id="hudStation">序章</span>
+    <span class="hud__count" id="hudCount">00 / 07</span>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="时间列车站点导航">
+  <div class="rail__track" aria-hidden="true">
+    <div class="rail__progress" id="railProgress"></div>
+    <div class="rail__train" id="railTrain">
+      <span class="rail__train-body"><i></i><i></i><i></i></span>
+      <span class="rail__train-smoke"></span>
+    </div>
+  </div>
+  <ul class="rail__stations" id="railStations"></ul>
+</nav>
+
+<button class="audio-btn" id="audioBtn" type="button" aria-label="开启声音" aria-pressed="false">
+  <span class="audio-btn__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"></path>
+      <path class="audio-btn__wave" d="M15.6 9.2a4 4 0 0 1 0 5.6"></path>
+      <path class="audio-btn__wave" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"></path>
+      <path class="audio-btn__slash" d="M4.5 4.5l15 15"></path>
+    </svg>
+  </span>
+  <span class="audio-btn__label" id="audioLabel">声音</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="stuck" id="stuckOverlay" role="dialog" aria-modal="true" aria-label="我被卡了吗" hidden>
+  <div class="stuck__inner">
+    <p class="stuck__big"><span>我</span><span>被</span><span>卡</span><span>了</span><span>吗</span></p>
+    <button class="btn btn--soft" type="button" data-act="stuck-back">返回，重新选择</button>
+  </div>
+</div>
+
+<main class="deck" id="deck">
+
+  <!-- ══════════ 第一面：生日信封 ══════════ -->
+  <section class="scene scene--envelope" id="scene-envelope" data-scene="envelope" data-title="序章・一封迟来的信" aria-label="生日信封">
+    <div class="scene__bg">
+      <img src="assets/images/00-envelope.png" alt="深绿星芒背景中，一封写着 Happy Birthday 的生日信封与粉色百合" loading="eager" fetchpriority="high" decoding="async">
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">一封迟来的信</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil scene__veil--soft" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="spark" aria-hidden="true"></canvas>
+    <div class="scene__layer" data-layer>
+      <button class="hotspot hotspot--envelope" type="button" data-act="envelope-open" aria-label="打开这封生日信封">
+        <span class="hotspot__pulse"></span>
+        <span class="envelope__tag">轻轻打开</span>
+      </button>
+    </div>
+    <div class="scene__inner scene__inner--center scene__inner--bottom">
+      <div class="envelope__text">
+        <p class="eyebrow">时 间 列 车 · 瑞 法 生 日 回 忆 录</p>
+        <h1 class="title-xl title-xl--line">嘿，这是一封迟来的生日祝福，<br>请查收</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第二面：时间列车车票 ══════════ -->
+  <section class="scene scene--ticket" id="scene-ticket" data-scene="ticket" data-title="第一章・一张时间列车的车票" aria-label="时间列车车票">
+    <div class="scene__bg">
+      <img src="assets/images/00-ticket.png" alt="雪后的小站，一只手举着一张印有蒸汽火车的旧车票" loading="eager" decoding="async">
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">一张时间列车的车票</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil scene__veil--soft" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="snow" aria-hidden="true"></canvas>
+    <div class="scene__inner scene__inner--center scene__inner--bottom">
+      <div class="ticket__text">
+        <p class="eyebrow">时 间 列 车 · 往 返 车 票</p>
+        <h2 class="scene__title scene__title--line">你收到了一张时间列车的车票，要登上这趟旅程吗？</h2>
+        <div class="actions actions--center ticket__actions">
+          <button class="btn btn--primary btn--large" type="button" data-act="board-train">上车</button>
+          <button class="btn btn--ghost" type="button" data-act="decline-train">下次吧</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <!-- ══════════ 第一站：孤挺花田 ══════════ -->
+  <section class="scene scene--flower" id="scene-flower" data-scene="flower" data-title="第一站・孤挺花田" aria-label="第一站 孤挺花田">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/01-flower.png" alt="夏日的孤挺花田里，银白短发的男生把一瓶水递给黑色长发的女孩" loading="eager" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">孤挺花田</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="petal" aria-hidden="true"></canvas>
+    <div class="scene__layer" data-layer>
+      <button class="hotspot hotspot--flower" type="button" data-act="flower-touch" aria-label="触碰那朵红色的孤挺花"><span class="hotspot__pulse"></span></button>
+      <button class="hotspot hotspot--water" type="button" data-act="flower-water" aria-label="接过他递来的茅根竹蔗水"><span class="hotspot__pulse"></span></button>
+    </div>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第一站</p>
+        <h2 class="scene__title">孤挺花田</h2>
+        <p class="tagline">1990年 · 那年夏天，风把花吹向你</p>
+        <p class="narration">红色的孤挺花开得很热烈。<br>你接过那瓶茅根竹蔗水的时候，<br>我们的故事，就从这片花田开始了。</p>
+      </div>
+      <div class="scene__act">
+        <p class="hint" data-hint>轻轻触碰花朵，翻开初见。</p>
+        <div class="dialogue" data-dialogue hidden>
+          <p class="dialogue__text">“学长，给你，甜的”</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" data-act="flower-next" disabled>登上时间列车</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第二站：实验室晚餐 ══════════ -->
+  <section class="scene scene--lab" id="scene-lab" data-scene="lab" data-title="第二站・实验室里的晚餐" aria-label="第二站 实验室里的晚餐">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/02-lab.png" alt="夜晚的实验室里，女孩吃着干炒牛河，男生举起一杯白葡萄酒" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">实验室里的晚餐</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="star" aria-hidden="true"></canvas>
+    <canvas class="scene__overlay" data-overlay="steam" aria-hidden="true"></canvas>
+    <div class="scene__layer" data-layer>
+      <button class="hotspot hotspot--noodle" type="button" data-act="lab-noodle" aria-label="点击干炒牛河"><span class="hotspot__ring"></span><span class="hotspot__tag">干炒牛河</span></button>
+      <button class="hotspot hotspot--wine" type="button" data-act="lab-wine" aria-label="点击白葡萄酒"><span class="hotspot__ring"></span><span class="hotspot__tag">白葡萄酒</span></button>
+    </div>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第二站</p>
+        <h2 class="scene__title">实验室里的晚餐</h2>
+        <p class="tagline">科学可以解释很多事，<br>但解释不了心动</p>
+        <p class="narration">试管、显微镜和星光都在旁边。<br>我们把实验台变成餐桌，<br>一份干炒牛河，两杯白葡萄酒。<br>那一夜，好像连数据都变得温柔。</p>
+      </div>
+      <div class="scene__act">
+        <p class="hint" data-hint>触碰桌上的食物和酒杯，重现那一晚。</p>
+        <div class="dialogue" data-dialogue hidden>
+          <p class="dialogue__text"></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" data-act="lab-next" disabled>继续前行</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第三站：雪夜列车 ══════════ -->
+  <section class="scene scene--train" id="scene-train" data-scene="train" data-title="第三站・开往远方的列车" aria-label="第三站 雪夜列车">
+    <div class="scene__bg scene__bg--pan" data-parallax="1">
+      <picture>
+        <img src="assets/images/03-train.png" alt="雪夜的列车车厢里，女孩与男生并肩靠在窗边，看着窗外掠过的雪原" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">开往远方的列车</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="snow" aria-hidden="true"></canvas>
+    <div class="scene__layer" data-layer>
+      <div class="fog" id="fogPanel" data-fog>
+        <canvas class="fog__canvas" id="fogCanvas" role="img" aria-label="车窗上的雾气，可以用鼠标或手指擦拭"></canvas>
+        <div class="fog__secret" id="fogSecret" hidden>
+          <p class="fog__quote">“如果旅途足够长，<br>是不是就能把所有遗憾都留在路上？”</p>
+        </div>
+      </div>
+    </div>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第三站</p>
+        <h2 class="scene__title">开往远方的列车</h2>
+        <p class="tagline">列车穿过风雪，<br>我们去很远的地方</p>
+        <p class="narration">蒸汽从车头升起，雪花落在车窗上。<br>列车一路向前，<br>把熟悉的城市留在身后。<br>我们要去的地方，有雪、有唱片，也有漫长的夜晚。</p>
+      </div>
+      <div class="scene__act">
+        <p class="hint" data-hint>用手指擦去车窗上的雾气。</p>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" data-act="train-next">继续前行</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第四站：唱片店扫雪 ══════════ -->
+  <section class="scene scene--record" id="scene-record" data-scene="record" data-title="第四站・巴赫G弦上的咏叹调" aria-label="第四站 唱片店扫雪">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/04-record.png" alt="前苏联的雪夜，男生在唱片店门口扫了一整夜的雪，手里握着巴赫唱片" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">巴赫G弦上的咏叹调</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="snow" aria-hidden="true"></canvas>
+    <canvas class="scene__overlay scene__overlay--sweep" data-overlay="sweep" id="sweepCanvas" role="img" aria-label="积雪山坡，可以按住拖动扫雪"></canvas>
+    <div class="scene__layer" data-layer>
+      <button class="hotspot hotspot--record" type="button" data-act="record-open" aria-label="拿起那张巴赫唱片" disabled><span class="hotspot__ring"></span></button>
+    </div>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第四站</p>
+        <h2 class="scene__title">巴赫G弦上的咏叹调</h2>
+        <p class="tagline">瑞法，你的头发白了，我们回家吧</p>
+      </div>
+      <div class="scene__act">
+        <p class="hint" data-hint>按住拖动扫雪，或点击“扫雪”。</p>
+        <div class="sweepmeter" id="sweepMeter" hidden>
+          <span class="sweepmeter__label">积雪被推开</span>
+          <span class="sweepmeter__value"><i id="sweepValue">0</i>%</span>
+        </div>
+        <div class="recordcard" id="recordCard" hidden>
+          <div class="recordcard__disc" id="recordDisc">
+            <span class="recordcard__groove"></span>
+            <span class="recordcard__label">巴赫</span>
+          </div>
+          <div class="recordcard__meta">
+            <p class="recordcard__composer">巴赫</p>
+            <p class="recordcard__work">《G 弦上的咏叹调》</p>
+            <p class="recordcard__quote">“学长，我喜欢你很久了，看看我吧”</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn--soft" type="button" data-act="sweep-once">扫雪</button>
+          <button class="btn btn--primary" type="button" data-act="record-next" disabled>继续前往白云山</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第五站：广州白云山 ══════════ -->
+  <section class="scene scene--baiyun" id="scene-baiyun" data-scene="baiyun" data-title="第五站・白云山的月色" aria-label="第五站 白云山">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/05-baiyun.png" alt="广州白云山的月夜，红墙与松树之间，男生握着一张符纸，熟睡的女孩伏在木桌前" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">白云山的月色</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="mist" aria-hidden="true"></canvas>
+    <div class="scene__layer" data-layer>
+      <button class="hotspot hotspot--talisman" type="button" data-act="talisman-open" aria-label="展开他手中的符纸"><span class="hotspot__pulse"></span></button>
+    </div>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第五站</p>
+        <h2 class="scene__title">白云山的月色</h2>
+        <p class="tagline">雪落过远方，<br>也落进了广州的山风里</p>
+        <p class="narration">从遥远的雪夜回到广州，<br>白云山的月亮仍然很亮。<br>她伏在桌前睡着了，<br>他站在红墙与松影之间，<br>手里握着一张写满心愿的<br>符纸。<br>这是记忆消失前，<br>最后一次安静地靠近她。</p>
+      </div>
+      <div class="scene__act">
+        <p class="hint" data-hint>他手里的符纸在发光，试着触碰它。</p>
+        <div class="talisman" id="talisman" hidden>
+          <div class="talisman__paper">
+            <p class="talisman__wish">我们同登彼岸</p>
+            <span class="talisman__seal" aria-hidden="true">愿</span>
+          </div>
+        </div>
+        <div class="dialogue" data-dialogue hidden>
+          <p class="dialogue__text"></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--soft" type="button" data-act="talisman-keep" disabled>把心愿收好</button>
+          <button class="btn btn--primary" type="button" data-act="baiyun-next" disabled>继续走向火柴</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第六站：三根火柴 ══════════ -->
+  <section class="scene scene--match" id="scene-match" data-scene="match" data-title="第六站・三根火柴" aria-label="第六站 三根火柴">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/06-match.png" alt="昏暗的房间里，男生划燃火柴，火光里女孩含泪仰望" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback">
+        <span class="scene__fallback-name">三根火柴</span>
+        <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
+      </div>
+    </div>
+    <div class="scene__veil scene__veil--dark" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="ember" aria-hidden="true"></canvas>
+    <div class="scene__inner">
+      <div class="scene__text">
+        <p class="eyebrow">第六站</p>
+        <h2 class="scene__title">三根火柴</h2>
+        <p class="tagline">有些记忆，<br>是用来告别的</p>
+        <p class="narration" id="matchNarration">房间很暗，只有火柴的光。<br>他划动三根火柴，<br>想让你忘掉我们之间的一切。</p>
+      </div>
+      <div class="scene__act">
+        <div class="matches" id="matches">
+          <button class="match" type="button" data-act="match-strike" data-index="0" aria-label="第一根火柴">
+            <span class="match__stick"></span><span class="match__flame"></span><span class="match__glow"></span>
+          </button>
+          <button class="match" type="button" data-act="match-strike" data-index="1" aria-label="第二根火柴" disabled>
+            <span class="match__stick"></span><span class="match__flame"></span><span class="match__glow"></span>
+          </button>
+          <button class="match" type="button" data-act="match-strike" data-index="2" aria-label="第三根火柴" disabled>
+            <span class="match__stick"></span><span class="match__flame"></span><span class="match__glow"></span>
+          </button>
+        </div>
+        <p class="hint" id="matchHint">按顺序划燃三根火柴。</p>
+        <div class="dialogue" data-dialogue hidden>
+          <p class="dialogue__text"></p>
+        </div>
+        <div class="blow" id="blowPanel" hidden>
+          <p class="blow__prompt">“轻轻吹灭最后一根火柴。”</p>
+          <div class="actions">
+            <button class="btn btn--primary" type="button" data-act="blow-button">轻轻吹灭</button>
+            <button class="btn btn--soft" type="button" data-act="blow-mic">对着麦克风吹气</button>
+          </div>
+          <p class="blow__meter" id="blowMeter" aria-hidden="true"><i id="blowLevel"></i></p>
+        </div>
+        <div class="actions">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 终章：生日蛋糕 ══════════ -->
+  <section class="scene scene--cake" id="scene-cake" data-scene="cake" data-title="终章・海洋蛋糕与许愿" aria-label="终章 海洋蛋糕与许愿">
+    <div class="scene__bg">
+      <picture>
+        <img src="assets/images/07-ocean.png" alt="阳光下的白色海崖与浅蓝色海面，海浪轻轻拍岸" loading="lazy" decoding="async">
+      </picture>
+      <div class="scene__fallback"><span class="scene__fallback-name">海洋蛋糕</span></div>
+    </div>
+    <div class="scene__veil scene__veil--sea" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="spark" aria-hidden="true"></canvas>
+    <div class="scene__inner scene__inner--center">
+      <div class="scene__act scene__act--center">
+        <p class="eyebrow">终章</p>
+        <h2 class="scene__title">瑞法，生日快乐</h2>
+        <p class="tagline">闭上眼睛，许一个愿望吧。</p>
+        <div class="cake cake--sea" id="cake">
+          <div class="cake__glow"></div>
+          <div class="shark" aria-hidden="true">
+            <span class="shark__tail"></span>
+            <span class="shark__fin"></span>
+            <span class="shark__body"></span>
+            <span class="shark__belly"></span>
+            <span class="shark__eye"></span>
+            <span class="shark__cheek"></span>
+          </div>
+          <div class="cake__candles" id="cakeCandles">
+            <span class="candle"><i class="candle__flame"></i><i class="candle__stick"></i></span>
+            <span class="candle"><i class="candle__flame"></i><i class="candle__stick"></i></span>
+            <span class="candle"><i class="candle__flame"></i><i class="candle__stick"></i></span>
+          </div>
+          <div class="cake__body cake__body--sea"><span class="cake__plate"></span></div>
+        </div>
+        <div class="actions actions--center">
+          <button class="btn btn--primary btn--large" type="button" data-act="wish">我许好愿了</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 祝福卡片 ══════════ -->
+  <section class="scene scene--ending" id="scene-ending" data-scene="ending" data-title="祝福・终点也是起点" aria-label="最终祝福">
+    <div class="scene__bg">
+      <div class="scene__fallback"><span class="scene__fallback-name">终点也是起点</span></div>
+    </div>
+    <div class="scene__veil scene__veil--warm" aria-hidden="true"></div>
+    <canvas class="scene__fxcanvas" data-particles="spark" aria-hidden="true"></canvas>
+    <div class="scene__inner">
+      <div class="scene__text scene__text--center">
+        <p class="eyebrow">MEMOIR&nbsp;·&nbsp;THE&nbsp;END</p>
+        <h2 class="scene__title">生日快乐，亲爱的瑞法</h2>
+      </div>
+      <div class="scene__act scene__act--center">
+        <div class="card-preview">
+          <canvas id="cardCanvas" width="600" height="800" role="img" aria-label="生日纪念卡片预览"></canvas>
+        </div>
+      </div>
+      <div class="actions actions--center ending__actions">
+        <button class="btn btn--primary" type="button" data-act="replay">再坐一次时间列车</button>
+        <button class="btn btn--soft" type="button" data-act="save-card">保存生日回忆</button>
+        <button class="btn btn--ghost" type="button" data-act="copy-wish">复制生日祝福</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="cardmodal" id="cardModal" role="dialog" aria-modal="true" aria-label="生日贺卡" hidden>
+  <div class="cardmodal__backdrop" data-act="card-close"></div>
+  <div class="cardmodal__panel">
+    <button class="cardmodal__close" type="button" data-act="card-close" aria-label="关闭贺卡">×</button>
+    <div class="cardmodal__canvas"><canvas id="modalCardCanvas" width="600" height="800" role="img" aria-label="生日贺卡：照片与祝福语"></canvas></div>
+    <p class="cardmodal__tip" id="cardModalTip">长按图片或点击下方按钮，即可保存到手机相册 / 电脑。</p>
+    <div class="actions actions--center">
+      <button class="btn btn--primary" type="button" data-act="card-save">保存到相册 / 下载</button>
+      <button class="btn btn--ghost" type="button" data-act="card-close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/photo-data.js"></script>
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
