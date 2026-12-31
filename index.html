@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1020'/%3E%3Ccircle cx='32' cy='24' r='11' fill='none' stroke='%23e7c184' stroke-width='3'/%3E%3Cpath d='M32 8v6M32 34v5M16 24h5M43 24h5' stroke='%23e7c184' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='14' y='46' width='36' height='5' rx='2.5' fill='%23e7c184'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" href="assets/images/00-envelope.webp" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#deck">跳到主要内容</a>
@@ -74,7 +75,7 @@
   <!-- ══════════ 第一面：生日信封 ══════════ -->
   <section class="scene scene--envelope" id="scene-envelope" data-scene="envelope" data-title="序章・一封迟来的信" aria-label="生日信封">
     <div class="scene__bg">
-      <img src="assets/images/00-envelope.png" alt="深绿星芒背景中，一封写着 Happy Birthday 的生日信封与粉色百合" loading="eager" fetchpriority="high" decoding="async">
+      <img src="assets/images/00-envelope.webp" srcset="assets/images/00-envelope-900.webp 900w, assets/images/00-envelope.webp 1920w" sizes="100vw" alt="深绿星芒背景中，一封写着 Happy Birthday 的生日信封与粉色百合" loading="eager" fetchpriority="high" decoding="async">
       <div class="scene__fallback">
         <span class="scene__fallback-name">一封迟来的信</span>
         <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
@@ -99,7 +100,7 @@
   <!-- ══════════ 第二面：时间列车车票 ══════════ -->
   <section class="scene scene--ticket" id="scene-ticket" data-scene="ticket" data-title="第一章・一张时间列车的车票" aria-label="时间列车车票">
     <div class="scene__bg">
-      <img src="assets/images/00-ticket.webp" alt="雪后的小站，一只手举着一张印有蒸汽火车的旧车票" loading="eager" decoding="async">
+      <img src="assets/images/00-ticket.webp" srcset="assets/images/00-ticket-900.webp 900w, assets/images/00-ticket.webp 1920w" sizes="100vw" alt="雪后的小站，一只手举着一张印有蒸汽火车的旧车票" loading="eager" decoding="async">
       <div class="scene__fallback">
         <span class="scene__fallback-name">一张时间列车的车票</span>
         <button class="btn btn--tiny" type="button" data-act="retry-img">重新加载图片</button>
@@ -124,7 +125,7 @@
   <section class="scene scene--flower" id="scene-flower" data-scene="flower" data-title="第一站・孤挺花田" aria-label="第一站 孤挺花田">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/01-flower.png" alt="夏日的孤挺花田里，银白短发的男生把一瓶水递给黑色长发的女孩" loading="eager" fetchpriority="high" decoding="async">
+        <img src="assets/images/01-flower.webp" srcset="assets/images/01-flower-900.webp 900w, assets/images/01-flower.webp 1920w" sizes="100vw" alt="夏日的孤挺花田里，银白短发的男生把一瓶水递给黑色长发的女孩" loading="eager" fetchpriority="high" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">孤挺花田</span>
@@ -160,7 +161,7 @@
   <section class="scene scene--lab" id="scene-lab" data-scene="lab" data-title="第二站・实验室里的晚餐" aria-label="第二站 实验室里的晚餐">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/02-lab.png" alt="夜晚的实验室里，女孩吃着干炒牛河，男生举起一杯白葡萄酒" loading="lazy" decoding="async">
+        <img src="assets/images/02-lab.webp" srcset="assets/images/02-lab-900.webp 900w, assets/images/02-lab.webp 1920w" sizes="100vw" alt="夜晚的实验室里，女孩吃着干炒牛河，男生举起一杯白葡萄酒" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">实验室里的晚餐</span>
@@ -197,7 +198,7 @@
   <section class="scene scene--train" id="scene-train" data-scene="train" data-title="第三站・开往远方的列车" aria-label="第三站 雪夜列车">
     <div class="scene__bg scene__bg--pan" data-parallax="1">
       <picture>
-        <img src="assets/images/03-train.png" alt="雪夜的列车车厢里，女孩与男生并肩靠在窗边，看着窗外掠过的雪原" loading="lazy" decoding="async">
+        <img src="assets/images/03-train.webp" srcset="assets/images/03-train-900.webp 900w, assets/images/03-train.webp 1920w" sizes="100vw" alt="雪夜的列车车厢里，女孩与男生并肩靠在窗边，看着窗外掠过的雪原" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">开往远方的列车</span>
@@ -234,7 +235,7 @@
   <section class="scene scene--record" id="scene-record" data-scene="record" data-title="第四站・巴赫G弦上的咏叹调" aria-label="第四站 唱片店扫雪">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/04-record.png" alt="前苏联的雪夜，男生在唱片店门口扫了一整夜的雪，手里握着巴赫唱片" loading="lazy" decoding="async">
+        <img src="assets/images/04-record.webp" srcset="assets/images/04-record-900.webp 900w, assets/images/04-record.webp 1920w" sizes="100vw" alt="前苏联的雪夜，男生在唱片店门口扫了一整夜的雪，手里握着巴赫唱片" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">巴赫G弦上的咏叹调</span>
@@ -282,7 +283,7 @@
   <section class="scene scene--baiyun" id="scene-baiyun" data-scene="baiyun" data-title="第五站・白云山的月色" aria-label="第五站 白云山">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/05-baiyun.png" alt="广州白云山的月夜，红墙与松树之间，男生握着一张符纸，熟睡的女孩伏在木桌前" loading="lazy" decoding="async">
+        <img src="assets/images/05-baiyun.webp" srcset="assets/images/05-baiyun-900.webp 900w, assets/images/05-baiyun.webp 1920w" sizes="100vw" alt="广州白云山的月夜，红墙与松树之间，男生握着一张符纸，熟睡的女孩伏在木桌前" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">白云山的月色</span>
@@ -324,7 +325,7 @@
   <section class="scene scene--match" id="scene-match" data-scene="match" data-title="第六站・三根火柴" aria-label="第六站 三根火柴">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/06-match.png" alt="昏暗的房间里，男生划燃火柴，火光里女孩含泪仰望" loading="lazy" decoding="async">
+        <img src="assets/images/06-match.webp" srcset="assets/images/06-match-900.webp 900w, assets/images/06-match.webp 1920w" sizes="100vw" alt="昏暗的房间里，男生划燃火柴，火光里女孩含泪仰望" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback">
         <span class="scene__fallback-name">三根火柴</span>
@@ -374,7 +375,7 @@
   <section class="scene scene--cake" id="scene-cake" data-scene="cake" data-title="终章・海洋蛋糕与许愿" aria-label="终章 海洋蛋糕与许愿">
     <div class="scene__bg">
       <picture>
-        <img src="assets/images/07-ocean.png" alt="阳光下的白色海崖与浅蓝色海面，海浪轻轻拍岸" loading="lazy" decoding="async">
+        <img src="assets/images/07-ocean.webp" srcset="assets/images/07-ocean-900.webp 900w, assets/images/07-ocean.webp 1920w" sizes="100vw" alt="阳光下的白色海崖与浅蓝色海面，海浪轻轻拍岸" loading="lazy" decoding="async">
       </picture>
       <div class="scene__fallback"><span class="scene__fallback-name">海洋蛋糕</span></div>
     </div>
@@ -450,9 +451,10 @@
 </div>
 
 <script src="assets/js/config.js"></script>
-<script src="assets/js/photo-data.js"></script>
+<script>/* photo-data.js 只在双击本地打开（file://）时才需要；线上不加载这 116KB */if (location.protocol === 'file:') { var s = document.createElement('script'); s.src = 'assets/js/photo-data.js'; document.head.appendChild(s); }</script>
 <script src="assets/js/particles.js"></script>
 <script src="assets/js/scenes.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/audio.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
