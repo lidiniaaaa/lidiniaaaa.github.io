@@ -227,33 +227,36 @@ envelope → ticket → flower → lab → train → record → baiyun
 **只要把代码推到 `main` 分支，GitHub Actions 会自动把站点发布到 GitHub Pages**，
 不需要任何构建步骤（本项目是纯静态的）。
 
-首次发布（在你自己有 GitHub 账号的电脑上执行）：
+### 当前线上地址
+
+| 项目 | 值 |
+| --- | --- |
+| 访问地址 | **https://lidiniaaaa.github.io/** |
+| 仓库 | https://github.com/lidiniaaaa/lidiniaaaa.github.io （分支 `main`） |
+| 发布方式 | GitHub Actions（`build_type: workflow`），推 main 自动重新发布 |
+| 工作流 | Actions → *Deploy to GitHub Pages*，可查看每次发布的日志 |
+
+### 以后怎么更新
+
+在有 GitHub 账号的电脑上：
 
 ```bash
-# 方式一：装了 gh CLI（推荐）
-gh auth login
-bash deploy.sh <你的GitHub用户名> time-train-memoir
-
-# 方式二：用 Personal Access Token
-export GITHUB_TOKEN=ghp_xxxxxxxxxxxx     # 需要 repo 权限
-bash deploy.sh <你的GitHub用户名> time-train-memoir
-```
-
-发布完成后的访问地址是：
-
-```
-https://<你的GitHub用户名>.github.io/time-train-memoir/
-```
-
-以后每次更新只要三步：
-
-```bash
+git clone https://github.com/lidiniaaaa/lidiniaaaa.github.io.git
+cd lidiniaaaa.github.io
+# 覆盖 assets/ 里的文件（注意保持 assets/images、assets/css、assets/js 的目录结构）
 git add -A
 git commit -m "描述这次改了什么"
 git push
 ```
 
-推送后约 1~2 分钟自动重新发布，**网址不变**。
+推送后约 1~2 分钟 Actions 自动重新发布，**网址不变**。
+
+> ⚠️ 目录结构必须保持：`assets/images/*`、`assets/css/*`、`assets/js/*`。
+> 如果把这些文件直接摊到仓库根目录，`index.html` 里的相对路径就会全部 404，
+> 线上会变成没有样式、没有插图的裸页面。
+
+仓库里的 `deploy.sh` 可以在本机一条命令完成「建仓 + 推送」；`tools/embed-photo.py`
+用于把新照片重新生成内嵌副本（双击 index.html 打开时用）。
 
 ### 为什么这个项目可以直接上 GitHub Pages
 
