@@ -1,7 +1,8 @@
 /* ============================================================
    audio.js — 《时间列车》声音引擎
    ------------------------------------------------------------
-   · BGM：巴赫《G 弦上的咏叹调》(assets/audio/bach.mp3)
+   · BGM：巴赫《G 弦上的咏叹调》(assets/audio/bach-bed.mp3 裁剪版 2.6MB，
+           加载失败自动回退到完整录音 assets/audio/bach.mp3)
    · 氛围音：每一站一组持续音色，切站时交叉淡化
    · 动作音效：拆信封 / 出车票 / 水瓶 / 碰杯 / 擦窗 / 推唱片 /
                符纸 / 划火柴 / 吹灭 / 烛灭 / 贺卡弹出 …
@@ -327,16 +328,22 @@
     g.gain.linearRampToValueAtTime(A.vol.amb, t + 1.8);
   }
 
-  function buildBuffers(ab) {
+  var DEFAULT_SEG = { introStart: 6, introLen: 26, loopStart: 146, loopLen: 80, xfade: 3 };
+  function segmentsFor(key) {
+    var a = (CFG.audio && CFG.audio.segments) || {};
+    return a[key] || DEFAULT_SEG;
+  }
+  function buildBuffers(ab, seg) {
+    seg = seg || DEFAULT_SEG;
     var c = ctx(); if (!c) return;
     var sr = ab.sampleRate, len = ab.length, ch = ab.numberOfChannels;
-    var introAt = Math.floor(sr * 6);
-    var introLen = Math.min(len - introAt, Math.floor(sr * 26));
+    var introAt = Math.floor(sr * seg.introStart);
+    var introLen = Math.min(len - introAt, Math.floor(sr * seg.introLen));
     var intro = c.createBuffer(ch, introLen, sr);
     for (var c1 = 0; c1 < ch; c1++) intro.getChannelData(c1).set(ab.getChannelData(c1).subarray(introAt, introAt + introLen));
-    var start = Math.floor(sr * 146);
-    var X = Math.floor(sr * 3);
-    var L = Math.floor(sr * 80);
+    var start = Math.floor(sr * seg.loopStart);
+    var X = Math.floor(sr * seg.xfade);
+    var L = Math.floor(sr * seg.loopLen);
     if (start + L + X > len) { L = Math.max(0, len - start - X); }
     var loop = c.createBuffer(ch, L, sr);
     for (var c2 = 0; c2 < ch; c2++) {
@@ -397,18 +404,31 @@
   }
   function loadMusic() {
     if (A.loading || A.loopBuf) return;
-    var url = (CFG.audio && CFG.audio.bach) || 'assets/audio/bach.mp3';
-    if (!url) return;
+    var a = CFG.audio || {};
+    var bed = a.bed || '';                       /* 裁剪版：2.6MB，首访更快 */
+    var full = a.bach || 'assets/audio/bach.mp3'; /* 完整录音：兜底 */
+    if (!bed && !full) return;
     A.loading = true;
-    fetch(url, { cache: 'force-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
-      .then(function (buf) { var c = ctx(); if (!c) return null; return c.decodeAudioData(buf); })
-      .then(function (ab) { if (!ab) return; buildBuffers(ab); A.loading = false; if (A.on) startLoop(); })
-      .catch(function (err) {
-        A.loading = false;
-        try { console.warn('音乐加载失败：', err); } catch (e) {}
-        say('音乐加载失败，已保留音效。');
-      });
+    say('音乐加载中…');
+    var attempt = function (url, key) {
+      fetch(url, { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (buf) { var c = ctx(); if (!c) return null; return c.decodeAudioData(buf); })
+        .then(function (ab) {
+          if (!ab) throw new Error('空音频');
+          buildBuffers(ab, segmentsFor(key));
+          A.loading = false;
+          if (A.on) startLoop();
+          say('巴赫的音乐已就绪');
+        })
+        .catch(function (err) {
+          if (key === 'bed' && full && full !== url) { attempt(full, 'bach'); return; }
+          A.loading = false;
+          try { console.warn('音乐加载失败：', err); } catch (e) {}
+          say('音乐加载失败，已保留音效。');
+        });
+    };
+    if (bed) attempt(bed, 'bed'); else attempt(full, 'bach');
   }
 
   function setBtn(on) {

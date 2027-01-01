@@ -129,11 +129,18 @@ window.TT.CONFIG = {
 
   /* 声音：assets/js/audio.js 是声音引擎
      · bach —— 巴赫《G 弦上的咏叹调》：点开唱片时淡入，之后无缝循环
+     · bed —— 同一段录音的「裁剪版」，只保留页面用到的两段（2.6MB）；
+             优先加载它，加载失败自动回退到完整录音 bach
      · volume —— master 总音量 / bgm 音乐 / amb 氛围音 / sfx 动作音效
      · 每一站的氛围音与所有动作音效都是 Web Audio 实时合成，不需要额外文件
      声音默认静音，点右上角「声音」按钮后才开启。 */
   audio: {
     bach: 'assets/audio/bach.mp3',
+    bed: 'assets/audio/bach-bed.mp3',
+    segments: {
+      bed:  { introStart: 0, introLen: 26, loopStart: 26, loopLen: 80, xfade: 3 },
+      bach: { introStart: 6, introLen: 26, loopStart: 146, loopLen: 80, xfade: 3 }
+    },
     volume: { master: 0.9, bgm: 0.26, amb: 0.16, sfx: 0.5 }
   },
 
